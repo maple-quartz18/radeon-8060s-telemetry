@@ -1,0 +1,17 @@
+--- a/drivers/gpu/drm/amd/pm/swsmu/smu14/smu_v14_0_0_ppt.c
++++ b/drivers/gpu/drm/amd/pm/swsmu/smu14/smu_v14_0_0_ppt.c
+@@ -1615,6 +1615,14 @@
+ static int smu_v14_0_1_set_fine_grain_gfx_freq_parameters(struct smu_context *smu)
+ {
+ 	DpmClocks_t_v14_0_1 *clk_table = smu->smu_table.clocks_table;
++	unsigned int offset;
++
++	/* Snapshot the cached 14.0.1 table without issuing another SMU request. */
++	if (sizeof(*clk_table) == 464) {
++		for (offset = 0; offset < sizeof(*clk_table); offset += 16)
++			dev_info(smu->adev->dev, "DPM14RAW %u %16phN\n",
++				 offset, (const u8 *)clk_table + offset);
++	}
+ 
+ 	smu->gfx_default_hard_min_freq = clk_table->MinGfxClk;
+ 	smu->gfx_default_soft_max_freq = clk_table->MaxGfxClk;

@@ -50,3 +50,47 @@ Run with Python 3.9+ in the checkout. No hardware or privileges required.
 ## License
 
 MIT for the original code, documentation and measurement compilation. No claim of exclusive rights over hardware output or third-party materials.
+
+## Contribute a Radeon 8065S capture
+
+A stock Linux report is useful even if you cannot collect a raw table.
+Review [collect.py](collect.py) before running it. Python 3.9+ and the standard library suffice.
+The script reads local metadata and prints JSON. It does not upload files, change GPU settings or initiate an SMU command.
+
+    python3 collect.py > report.json
+
+If prompted, add the AMD card name, e.g. `--card card1`. Select the integrated Radeon 8065S.
+If `smc` is null, debugfs may be restricted. To avoid running Python as root, use the DRM minor from
+`cat /sys/class/drm/card1/dev` (for example 226:1 means minor 1) and share only the SMC line:
+
+    sudo grep '^SMC feature version:' /sys/kernel/debug/dri/1/amdgpu_firmware_info
+
+Replace 1 with your minor. If unavailable, a filtered line from the current boot is also useful:
+
+    sudo journalctl -k -b -o cat | grep -i 'smu driver if version'
+
+Review the report before sharing. Remove personal identifiers and unrelated devices.
+Do not upload full logs, BIOS images, firmware binaries or memory dumps.
+
+### Optional raw DPMCLOCKS for kernel developers
+
+Standard clock-range sysfs files do not provide the complete table. If you already have a
+device-specific binary export, supply the bytes, size, SHA-256, kernel and capture method.
+A different layout is welcome. Do not pad or truncate it to 464 bytes.
+
+[dpm14-log.patch](dpm14-log.patch) is an experimental diagnostic diff against Linux v7.4-rc7.
+It targets only the MP1 14.0.1 initialization path and a 464-byte DpmClocks_t_v14_0_1.
+It adds 29 kernel log lines containing the cached table, including reserved bytes.
+Only use on a development kernel where you have independently confirmed that layout.
+The patch was checked for applicability, not built or boot-tested here. A normal report needs no patch.
+
+For a boot already instrumented with this patch, collect lines on that same machine and boot:
+
+    sudo journalctl -k -b -o cat | grep DPM14RAW | python3 collect.py --from-log --binary capture.bin > capture.json
+    sha256sum capture.bin
+    python3 decode.py capture.bin
+
+The parser selects the PCI address of the chosen GPU, accepts the first complete ordered snapshot
+and refuses to overwrite a binary. The JSON includes the entire table as hex. Inspect reserved bytes
+before publishing. If in doubt, share only the metadata. Run `python3 -B -m unittest test_capture`
+to check the parser against the archived 8060S bytes formatted as diagnostic lines.
