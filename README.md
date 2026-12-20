@@ -4,6 +4,10 @@ One ASUS ROG Flow Z13 GZ302EA with Ryzen AI Max+ 395. This archive contains a fi
 
 **GFX voltage is unresolved.** The table exposes GPU frequency endpoints and a separate fabric frequency/voltage table. The GPU measurements below cannot establish a calibrated GFX voltage curve.
 
+## PM table research
+
+[118 additional words, CPU core ordering and the 0xA34 model](rt2/README.md) · [Reproducible results](rt2/results.txt). The model predicts an uncalibrated firmware field.
+
 ## Live verification · 2026-12-20
 
 | Source | Observation |

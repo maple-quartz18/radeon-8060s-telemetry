@@ -1,0 +1,16 @@
+multiwindow 0xe90 aligned / best shifted 0.5194 0.3908
+multiwindow 0xed0 aligned / best shifted 0.6597 0.1617
+multiwindow 0xf10 aligned / best shifted 0.7752 0.3669
+p0 0xe90 aligned / best shifted 0.5683 0.2807
+p0 0xed0 aligned / best shifted 0.9112 0.2796
+p0 0xf10 aligned / best shifted 0.8165 0.3003
+L(600), L(2900) 0.66892 1.036507
+gfx-duty-partial 28 MAE 0.269499 0.03156 0.005766
+gfx-duty-reverse-robust 24 MAE 0.239066 0.038083 0.004942
+p0 9 MAE 0.185627 0.035716 0.00918
+igpu-co-dose -5 5 residual -0.012115
+igpu-co-dose -3 5 residual -0.005928
+igpu-co-dose -1 5 residual -0.000197
+igpu-co-dose 0 20 residual 0.009462
+igpu-minus5-continuous -5 10 residual -0.021913
+igpu-minus5-continuous 0 15 residual 0.003775
