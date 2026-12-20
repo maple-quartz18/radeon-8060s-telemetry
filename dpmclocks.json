@@ -1,0 +1,189 @@
+{
+  "DcfClocks": [
+    400,
+    600,
+    738,
+    800,
+    872,
+    960,
+    1066,
+    1200
+  ],
+  "DispClocks": [
+    600,
+    800,
+    800,
+    960,
+    1066,
+    1200,
+    1371,
+    1600
+  ],
+  "DppClocks": [
+    600,
+    800,
+    800,
+    960,
+    1066,
+    1200,
+    1371,
+    1600
+  ],
+  "SocClocks": [
+    600,
+    736,
+    883,
+    981,
+    1104,
+    1261,
+    1472,
+    1472
+  ],
+  "VClocks0": [
+    800,
+    1472,
+    1605,
+    1766,
+    1962,
+    2208,
+    2523,
+    2944
+  ],
+  "VClocks1": [
+    800,
+    1472,
+    1605,
+    1766,
+    1962,
+    2208,
+    2523,
+    2944
+  ],
+  "DClocks0": [
+    800,
+    981,
+    1104,
+    1177,
+    1358,
+    1472,
+    1766,
+    2208
+  ],
+  "DClocks1": [
+    800,
+    981,
+    1104,
+    1177,
+    1358,
+    1472,
+    1766,
+    2208
+  ],
+  "VPEClocks": [
+    800,
+    981,
+    1104,
+    1104,
+    1261,
+    1261,
+    1472,
+    1472
+  ],
+  "FclkClocks_Freq": [
+    400,
+    1000,
+    1200,
+    1400,
+    1600,
+    1700,
+    1850,
+    2000
+  ],
+  "FclkClocks_Voltage": [
+    2540,
+    2740,
+    2820,
+    2960,
+    3080,
+    3200,
+    3340,
+    3840
+  ],
+  "SocVoltage": [
+    2540,
+    2740,
+    2820,
+    2960,
+    3080,
+    3200,
+    3340,
+    3840
+  ],
+  "mem_pstates": [
+    {
+      "uclk_mhz": 1000,
+      "memclk_mhz": 1000,
+      "voltage_raw_q2": 0,
+      "voltage_mV_header_scale": 0.0,
+      "wck_ratio_raw": 2,
+      "spare_hex": "00c83b"
+    },
+    {
+      "uclk_mhz": 800,
+      "memclk_mhz": 800,
+      "voltage_raw_q2": 0,
+      "voltage_mV_header_scale": 0.0,
+      "wck_ratio_raw": 2,
+      "spare_hex": "005543"
+    },
+    {
+      "uclk_mhz": 400,
+      "memclk_mhz": 400,
+      "voltage_raw_q2": 0,
+      "voltage_mV_header_scale": 0.0,
+      "wck_ratio_raw": 1,
+      "spare_hex": "000000"
+    },
+    {
+      "uclk_mhz": 0,
+      "memclk_mhz": 0,
+      "voltage_raw_q2": 0,
+      "voltage_mV_header_scale": 0.0,
+      "wck_ratio_raw": 0,
+      "spare_hex": "000000"
+    }
+  ],
+  "enabled_counts": {
+    "dcf": 8,
+    "disp_dpp": 8,
+    "soc": 8,
+    "vcn0": 8,
+    "vcn1": 8,
+    "vpe": 7,
+    "mem": 3,
+    "fclk": 8
+  },
+  "min_gfxclk_mhz": 600,
+  "max_gfxclk_mhz": 2900,
+  "fclk_voltage_mV_header_scale": [
+    635.0,
+    685.0,
+    705.0,
+    740.0,
+    770.0,
+    800.0,
+    835.0,
+    960.0
+  ],
+  "soc_voltage_mV_header_scale": [
+    635.0,
+    685.0,
+    705.0,
+    740.0,
+    770.0,
+    800.0,
+    835.0,
+    960.0
+  ],
+  "sha256": "083c7fca6d030aacf767bf2520cfb539c285c09a618f0ad36a0e76671dc77ba4"
+}

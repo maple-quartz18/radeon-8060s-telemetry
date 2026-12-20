@@ -1,0 +1,52 @@
+# Radeon 8060S · Strix Halo telemetry
+
+One ASUS ROG Flow Z13 GZ302EA with Ryzen AI Max+ 395. This archive contains a firmware-reported clock table, a decoder and 162 time-ordered GPU samples. It contains no firmware executable. All analysis runs offline.
+
+**GFX voltage is unresolved.** The table exposes GPU frequency endpoints and a separate fabric frequency/voltage table. The GPU measurements below cannot establish a calibrated GFX voltage curve.
+
+## Live verification · 2026-12-20
+
+| Source | Observation |
+|---|---|
+| System | GZ302EA.311, Linux 7.4.0-rc7-1-cachyos-rc |
+| IP discovery | GC 11.5.1, MP1 14.0.1 |
+| amdgpu_firmware_info | SMC program 10, firmware 0x0a640200 (100.2.0) |
+| ryzen_smu_drv/version | 10.100.2.0 |
+| PM table | 0x64020c, 3664 bytes |
+| pp_od_clk_voltage | OD_RANGE 600–2900 MHz, manual request 1200–2900 MHz |
+| hwmon vddgfx | 0, unusable for voltage measurement |
+
+## DPMCLOCKS snapshot · 2026-12-13
+
+[Raw 464 bytes](dpmclocks.bin) · [Decoded JSON](dpmclocks.json) · [Fabric points](fclk.csv)
+
+Captured from the cached amdgpu clocks_table during a pp_dpm_fclk read under Linux 7.3.8-zen1-Z13 with a diagnostic amdgpu build. This earlier capture is separate from the live verification above. The cache was sampled once. Its contents need not reflect a later boot. SHA-256:
+
+    083c7fca6d030aacf767bf2520cfb539c285c09a618f0ad36a0e76671dc77ba4
+
+The little-endian words at 0x1c8 and 0x1cc encode MinGfxClk = 600 and MaxGfxClk = 2900 MHz. These endpoints agree with the later OD range. They do not identify the origin of the SKU limit inside the SMU.
+
+The eight FCLK points pair FclkClocks_Freq and FclkClocks_Voltage by index. The Q2 scaling divides raw values by four to express mV. These are firmware table entries for the fabric. Do not use them as measured GPU rail voltages or pair the separate SocVoltage array with GFX clocks.
+
+See the Linux [SMU interface layout](https://github.com/torvalds/linux/blob/v7.4-rc7/drivers/gpu/drm/amd/pm/swsmu/inc/pmfw_if/smu14_driver_if_v14_0_0.h#L148-L176) and [frequency initialization](https://github.com/torvalds/linux/blob/v7.4-rc7/drivers/gpu/drm/amd/pm/swsmu/smu14/smu_v14_0_0_ppt.c#L1614-L1626).
+
+## GPU telemetry · 2026-12-13
+
+[Samples](gfx-samples.csv) · [Phase means](gfx-phases.csv)
+
+The two duty runs vary requested workload duty, which differs from measured utilization. The CO run uses successive offsets 0, −1, 0, −3, 0, −5, 0 under compute load. Blank cells denote unreported settings. CO is in steps. The summary excludes the first four samples per duty window and the first sample per CO phase. Temperature drift and small sample counts limit comparisons.
+
+GPU Metrics v3.0 reports filtered GFX frequency (u16 at byte 174, MHz) and GFX power (u32 at byte 124, mW converted to W). PM table byte 0x54c is decoded as a little-endian float with unknown units and rail. Consecutive reads of the two interfaces are asynchronous. No conversion of this field to volts is justified. The PM table and DPMCLOCKS are different structures.
+
+## Reproduce
+
+Run with Python 3.9+ in the checkout. No hardware or privileges required.
+
+    python3 decode.py dpmclocks.bin > check.json
+    cmp check.json dpmclocks.json
+    python3 summarize.py
+    git diff --exit-code -- fclk.csv gfx-phases.csv
+
+## License
+
+MIT for the original code, documentation and measurement compilation. No claim of exclusive rights over hardware output or third-party materials.
