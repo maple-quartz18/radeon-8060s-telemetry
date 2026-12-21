@@ -26,6 +26,15 @@ One ASUS ROG Flow Z13 GZ302EA with Ryzen AI Max+ 395. This archive contains a fi
 | pp_od_clk_voltage | OD_RANGE 600–2900 MHz, manual request 1200–2900 MHz |
 | hwmon vddgfx | 0, unusable for voltage measurement |
 
+## Community firmware reports
+
+Two contributors to [Strix Halo HomeLab](https://github.com/kyuz0/strixhalo-homelab) documented firmware revisions on other systems. Their reports provide context for the Z13 measurements above.
+
+- **FEVM FAEX1** — [@maxm86545](https://github.com/maxm86545) reports in [PR #17](https://github.com/kyuz0/strixhalo-homelab/pull/17/files) that BIOS 1.06 → 1.11 changed the platform firmware from StrixHaloPI 1.0.0.2b to GorgonHaloPI 1.0.0.0b and the SMU version from 100.7.0 to 100.14.0.
+- **GMKtec EVO-X2** — [@coolduderules](https://github.com/coolduderules) reports in [PR #16](https://github.com/kyuz0/strixhalo-homelab/pull/16) that the November 2 build of BIOS 1.13 includes StrixHaloPI-FP11 1.0.0.2e and PMFW/SMC 10.100.16.0.
+
+We have not independently verified these firmware images. Whether either update changes `MaxGfxClk` remains open. A [paired firmware and clock report](https://github.com/maple-quartz18/radeon-8060s-telemetry/issues/1) from the same machine before and after an update would help answer that question.
+
 ## DPMCLOCKS snapshot · 2026-12-13
 
 [Raw 464 bytes](dpmclocks.bin) · [Decoded JSON](dpmclocks.json) · [Fabric points](fclk.csv)
