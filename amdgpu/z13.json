@@ -1,0 +1,158 @@
+{
+    "kernel": "7.4.0-rc7-1-cachyos-rc",
+    "parameters": {
+        "discovery": {
+            "requested": [
+                "1"
+            ],
+            "readback": "1"
+        },
+        "msi": {
+            "requested": [
+                "1"
+            ],
+            "readback": "1"
+        },
+        "dpm": {
+            "requested": [
+                "1"
+            ],
+            "readback": "1"
+        },
+        "aspm": {
+            "requested": [
+                "1"
+            ],
+            "readback": "1"
+        },
+        "bapm": {
+            "requested": [
+                "1"
+            ],
+            "readback": "1"
+        },
+        "exp_hw_support": {
+            "requested": [
+                "1"
+            ],
+            "readback": "1"
+        },
+        "lbpw": {
+            "requested": [
+                "1"
+            ],
+            "readback": "1"
+        },
+        "dc": {
+            "requested": [
+                "1"
+            ],
+            "readback": "1"
+        },
+        "freesync_video": {
+            "requested": [
+                "1"
+            ],
+            "readback": "1"
+        },
+        "sg_display": {
+            "requested": [
+                "1"
+            ],
+            "readback": "1"
+        },
+        "pcie_p2p": {
+            "requested": [
+                "Y"
+            ],
+            "readback": "Y"
+        },
+        "rebar": {
+            "requested": [
+                "1"
+            ],
+            "readback": "1"
+        },
+        "tmz": {
+            "requested": [
+                "0"
+            ],
+            "readback": "0"
+        },
+        "sched_jobs": {
+            "requested": [
+                "64"
+            ],
+            "readback": "64"
+        },
+        "compute_multipipe": {
+            "requested": [
+                "1"
+            ],
+            "readback": "1"
+        },
+        "async_gfx_ring": {
+            "requested": [
+                "1"
+            ],
+            "readback": "1"
+        },
+        "uni_mes": {
+            "requested": [
+                "1"
+            ],
+            "readback": "1"
+        },
+        "cwsr_enable": {
+            "requested": [
+                "1"
+            ],
+            "readback": "1"
+        },
+        "umsch_mm": {
+            "requested": [
+                "1"
+            ],
+            "readback": "1"
+        },
+        "user_queue": {
+            "requested": [
+                "1"
+            ],
+            "readback": "1"
+        },
+        "gpu_recovery": {
+            "requested": [
+                "1"
+            ],
+            "readback": "1"
+        },
+        "ptl": {
+            "requested": [
+                "1"
+            ],
+            "readback": "1"
+        },
+        "vm_update_mode": {
+            "requested": [
+                "0"
+            ],
+            "readback": "0"
+        },
+        "vm_fragment_size": {
+            "requested": [
+                "9"
+            ],
+            "readback": "9"
+        }
+    },
+    "device": "0x1586",
+    "revision": "0xc1",
+    "uma/carveout": "0",
+    "uma/carveout_options": "0: Minimum (512 MB)\n1:  (1 GB)\n2:  (2 GB)\n3:  (4 GB)\n4:  (8 GB)\n5: Medium (16 GB)\n6: High (32 GB)",
+    "mem_info_vram_total": "536870912",
+    "mem_info_vis_vram_total": "536870912",
+    "mem_info_gtt_total": "66504335360",
+    "ptl_node": false,
+    "bar0_resize_node": false
+}

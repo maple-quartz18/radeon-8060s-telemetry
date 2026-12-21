@@ -6,6 +6,10 @@ One ASUS ROG Flow Z13 GZ302EA with Ryzen AI Max+ 395. This archive contains a fi
 
 [MaxGfxClk generation across three SMU images](framework495/max-clock.md) · [1800 MHz load, cooling and rail experiments](voltage/README.md)
 
+## Z13 Linux driver measurements
+
+[UMA and Resizable BAR, SDMA page tables, 2 MiB fragments and compute queue placement](amdgpu/README.md) · [24 boot parameters and live readbacks](amdgpu/parameters.md)
+
 ## Radeon 8065S · Framework Desktop BIOS 3.00
 
 [Compare the PRO 495 firmware with Z13 BIOS 311](framework495/README.md) · [Reproducible offline results](framework495/results.json)
