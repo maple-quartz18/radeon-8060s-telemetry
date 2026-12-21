@@ -4,6 +4,12 @@ One ASUS ROG Flow Z13 GZ302EA with Ryzen AI Max+ 395. This archive contains a fi
 
 **GFX voltage is unresolved.** The table exposes GPU frequency endpoints and a separate fabric frequency/voltage table. The GPU measurements below cannot establish a calibrated GFX voltage curve.
 
+## Radeon 8065S · Framework Desktop BIOS 3.00
+
+[Compare the PRO 495 firmware with Z13 BIOS 311](framework495/README.md) · [Reproducible offline results](framework495/results.json)
+
+Two stock PRO 495 systems [reported by @sdwilsh](https://github.com/maple-quartz18/radeon-8060s-telemetry/issues/1#issuecomment-7901067242) show SMC 100.129.0 and a 600–3000 MHz range. The official Framework package contains that version alongside 100.14.0. The proposed 4168-byte PM layout still needs hardware confirmation, and the source of the extra 100 MHz remains open.
+
 ## Looking for Radeon 8065S reports
 
 [See a real Z13 submission and our 61-point curve](example/README.md) · [Share your PRO 495 firmware line in issue #1](https://github.com/maple-quartz18/radeon-8060s-telemetry/issues/1). A basic report needs no tuning or benchmarks.
