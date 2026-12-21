@@ -41,6 +41,16 @@
         "size": 4136
       }
     ],
+    "clock_path": {
+      "initializer": "0x2e808",
+      "setter": "0x20950",
+      "max_slot": "0x10018",
+      "alternate_handler": "0x2ede8",
+      "export_pc": "0x4f1c8",
+      "max_store_pc": "0x4f3bb",
+      "max_offset": 460,
+      "table_bytes": 464
+    },
     "segments": [
       2960,
       1176
@@ -93,6 +103,16 @@
         "size": 4136
       }
     ],
+    "clock_path": {
+      "initializer": "0x2e850",
+      "setter": "0x20970",
+      "max_slot": "0x10018",
+      "alternate_handler": "0x2ee30",
+      "export_pc": "0x4f1c8",
+      "max_store_pc": "0x4f3bb",
+      "max_offset": 460,
+      "table_bytes": 464
+    },
     "segments": [
       2960,
       1176
@@ -145,6 +165,16 @@
         "size": 4168
       }
     ],
+    "clock_path": {
+      "initializer": "0x2eb00",
+      "setter": "0x20ba8",
+      "max_slot": "0x1005c",
+      "alternate_handler": "0x2f0e4",
+      "export_pc": "0x4f1c8",
+      "max_store_pc": "0x4f3bb",
+      "max_offset": 460,
+      "table_bytes": 464
+    },
     "segments": [
       2992,
       1176

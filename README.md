@@ -4,6 +4,8 @@ One ASUS ROG Flow Z13 GZ302EA with Ryzen AI Max+ 395. This archive contains a fi
 
 **GFX voltage is unresolved.** The table exposes GPU frequency endpoints and a separate fabric frequency/voltage table. The GPU measurements below cannot establish a calibrated GFX voltage curve.
 
+[MaxGfxClk generation across three SMU images](framework495/max-clock.md) · [1800 MHz load, cooling and rail experiments](voltage/README.md)
+
 ## Radeon 8065S · Framework Desktop BIOS 3.00
 
 [Compare the PRO 495 firmware with Z13 BIOS 311](framework495/README.md) · [Reproducible offline results](framework495/results.json)

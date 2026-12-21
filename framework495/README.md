@@ -42,6 +42,8 @@ The following pairs come from comparing neighboring pointer sequences and accumu
 
 The three bodies each contain three byte matches for float32 3000 and no aligned uint16 2900. Literal counts alone cannot identify a clock setting. Encoded values, runtime inputs and SKU-specific configuration remain possible. The next useful evidence is a native 495 DPMCLOCKS export showing MaxGfxClk and a trace of its producer. No cross-flashing inference follows from this comparison.
 
+[Follow the MaxGfxClk initialization and export path](max-clock.md) across all three firmware versions.
+
 ## Reproduce locally
 
 Download the [Framework PRO 400 series BIOS 3.00 EFI ZIP](https://downloads.frame.work/bios/Framework_Desktop_Ryzen_AI_MAX_400_BIOS_3.00_EFI.zip) from the [official release page](https://resources.frame.work/downloads/desktop/amd-ryzen-ai-max-400/) and the [ASUS GZ302EA BIOS 311 ZIP](https://dlcdnets.asus.com/pub/ASUS/GamingNB/Image/BIOS/122271/GZ302EAAS311.zip). Extract only GZ302EAAS.311 from the ASUS ZIP. Keep both inputs outside the checkout.

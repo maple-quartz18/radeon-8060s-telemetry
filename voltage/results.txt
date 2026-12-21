@@ -1,0 +1,14 @@
+up 0 100 minus idle 0.0019077
+up -5 100 minus idle 0.0006029
+up -10 100 minus idle 0.0
+down 0 100 minus idle 0.0010488
+down -5 100 minus idle 0.0015006
+down -10 100 minus idle 0.0
+phase 0 rpm / GPU C / raw 6500.0 52.9334328 0.7236287
+phase 1 rpm / GPU C / raw 4800.0 56.0761765 0.7237168
+phase 2 rpm / GPU C / raw 3200.0 58.6217647 0.7239431
+phase 3 rpm / GPU C / raw 4800.0 59.0728358 0.7242248
+phase 4 rpm / GPU C / raw 6500.0 58.0257353 0.7244318
+request relative MAE (%) 3.3098
+gfx relative MAE (%) 0.55971
+v0 relative MAE (%) 0.06338
