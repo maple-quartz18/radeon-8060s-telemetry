@@ -1,0 +1,13 @@
+{
+  "hw.model": "Mac18,5",
+  "machdep.cpu.brand_string": "Apple M6",
+  "hw.memsize": "17179869184",
+  "macOS_build": "26B131",
+  "vram_reg_hex": "0080bbe4030100000040850000000000",
+  "base": "0x103e4bb8000",
+  "bytes": 8732672,
+  "MiB": 8.328125,
+  "matching_carveouts": {
+    "region-id-14": "0080bbe4030100000040850000000000"
+  }
+}

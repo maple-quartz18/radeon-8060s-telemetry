@@ -10,6 +10,8 @@ One ASUS ROG Flow Z13 GZ302EA with Ryzen AI Max+ 395. This archive contains a fi
 
 [UMA and Resizable BAR, SDMA page tables, 2 MiB fragments and compute queue placement](amdgpu/README.md) · [24 boot parameters and live readbacks](amdgpu/parameters.md)
 
+[Apple M6 comparison · An 8.328125 MiB boot framebuffer carveout, with raw device-tree evidence and a macOS capture script](apple-m6/README.md)
+
 ## Radeon 8065S · Framework Desktop BIOS 3.00
 
 [Compare the PRO 495 firmware with Z13 BIOS 311](framework495/README.md) · [Reproducible offline results](framework495/results.json)
