@@ -1,0 +1,12 @@
+A settled means A34 A38 54C 100.0 0.0 0.0
+B settled means A34 A38 54C 0.0 0.0 0.68
+C settled means A34 A38 54C 100.0 0.0 0.0
+off first A38 [0.0, 0.0, 0.0]
+on first A38 [1.0, 1.0, 1.0]
+low max clock error 0.00366
+high max clock error 0.80859
+high mean drop -5 0.0249678
+high mean drop -10 0.0498291
+CO 0 bracket MHz 1527 1528
+CO -5 bracket MHz 1707 1708
+CO -10 bracket MHz 1857 1858

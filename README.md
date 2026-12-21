@@ -1,8 +1,14 @@
 # Radeon 8060S · Strix Halo telemetry
 
-One ASUS ROG Flow Z13 GZ302EA with Ryzen AI Max+ 395. This archive contains a firmware-reported clock table, a decoder and 162 time-ordered GPU samples. It contains no firmware executable. All analysis runs offline.
+One ASUS ROG Flow Z13 GZ302EA with Ryzen AI Max+ 395. This archive contains a firmware-reported clock table, a decoder and multiple GPU telemetry datasets. It contains no firmware executable. All analysis runs offline.
 
 **GFX voltage is unresolved.** The table exposes GPU frequency endpoints and a separate fabric frequency/voltage table. The GPU measurements below cannot establish a calibrated GFX voltage curve.
+
+## Looking for Radeon 8065S reports
+
+[See a real Z13 submission and our 61-point curve](example/README.md) · [Share your PRO 495 firmware line in issue #1](https://github.com/maple-quartz18/radeon-8060s-telemetry/issues/1). A basic report needs no tuning or benchmarks.
+
+![8060S idle frequency sweep](example/combined.svg)
 
 ## PM table research
 

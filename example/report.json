@@ -1,0 +1,12 @@
+{
+    "kernel": "7.4.0-rc7-1-cachyos-rc",
+    "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+    "card": "card1",
+    "pci_id": "0x1586",
+    "revision": "0xc1",
+    "smc": "SMC feature version: 0, program: 10, firmware version: 0x0a640200 (100.2.0)",
+    "bios": "GZ302EA.311",
+    "GC": "11.5.1",
+    "MP1": "14.0.1",
+    "od_range": "SCLK:     600Mhz       2900Mhz"
+}
