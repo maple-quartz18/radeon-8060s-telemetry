@@ -35,6 +35,12 @@ Two contributors to [Strix Halo HomeLab](https://github.com/kyuz0/strixhalo-home
 
 We have not independently verified these firmware images. Whether either update changes `MaxGfxClk` remains open. A [paired firmware and clock report](https://github.com/maple-quartz18/radeon-8060s-telemetry/issues/1) from the same machine before and after an update would help answer that question.
 
+## Community thermal measurements
+
+[Abé Wickham (@abewickham)](https://github.com/abewickham) contributed an EVO-X2 thermal repair report in [Strix Halo HomeLab PR #18](https://github.com/kyuz0/strixhalo-homelab/pull/18). The [Eva Symbiosis case study](https://github.com/abewickham/eva-symbiosis/blob/45cc9b753c8bada5a0ff32796816823ad8b340a8/research/case-studies/2026-12-15-evo-x2-thermal-repair/README.md) includes sanitized traces and a calculation checker.
+
+On one Ryzen AI Max+ 395 system, peak APU Tctl during a short single-thread test fell from 82.0°C to 59.4°C after the APU and memory thermal interfaces were replaced. Throughput remained at 99.56% of the earlier result. Starting temperatures differed, and the inference runs also started at different fan speeds. These observations highlight why we need starting temperature, fan RPM and workload details when comparing 8060S telemetry across systems.
+
 ## DPMCLOCKS snapshot · 2026-12-13
 
 [Raw 464 bytes](dpmclocks.bin) · [Decoded JSON](dpmclocks.json) · [Fabric points](fclk.csv)
