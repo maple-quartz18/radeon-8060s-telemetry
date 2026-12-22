@@ -23,3 +23,16 @@ The bit reader at 1C5C4 takes index 0x4CF9 and width 8. The scale 0.025 GHz give
 The static interpretation is H when B is zero. With a nonzero B, the paths select B, min(B,H) or min(B,H+200) depending on platform conditions. The 200 MHz allowance is a conditional ceiling. It does not establish a 100 MHz uplift. Under the H-only hypothesis, 116 and 120 would give 2900 and 3000 MHz. Neither field value has been observed on hardware. The field's physical storage and the meaning of the firmware minor version's top bit remain unknown.
 
 [Reproduce with the vendor packages](README.md#reproduce-locally). The clock_path records in [results.json](results.json) come from checking selected instructions, pointers and literals against the pinned images. The branch interpretation comes from offline Xtensa disassembly, not an execution trace. A conclusive comparison needs the runtime inputs, selected branch and final table on each machine.
+
+## What a paired capture can distinguish
+
+Use the raw DPMCLOCKS export to verify the final value. On the documented 464-byte layout, the little-endian word at offset `0x1CC` should be `b8 0b 00 00` for 3000 MHz. The archived Z13 export has `54 0b 00 00` there. Verify the layout before interpreting the offset.
+
+| Runtime evidence | What it would establish under the static model |
+|---|---|
+| B is zero, N is 120 and the initializer's value survives to export | The 3000 MHz value came from the hardware input on that boot |
+| B is 3000 and the selected path yields B | The BIOS input can account for the result. Record H and the selected path to see whether a ceiling also applied |
+| H is 2800, B exceeds 3000 and the allowance branch is selected | The conditional H + 200 ceiling accounts for 3000 MHz |
+| The alternate handler runs between initialization and export | Record its input and output before attributing the export value to the initializer |
+
+These are hypothetical signatures. Include the firmware identity, raw N, raw BIOS_IF value B, selected path and final exported value from the same boot if those observations are available. A DPMCLOCKS-only submission still verifies the output. Compare against the [Z13 baseline](../example/pro495-comparison.md#dpmclocks).
