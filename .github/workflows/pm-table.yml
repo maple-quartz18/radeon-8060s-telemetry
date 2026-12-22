@@ -1,0 +1,21 @@
+name: PM table checks
+on:
+  push:
+    paths: ['pm_table/**', '.github/workflows/pm-table.yml']
+  pull_request:
+    paths: ['pm_table/**', '.github/workflows/pm-table.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: pm_table
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -B -m unittest -v
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y linux-headers-generic
+          make KDIR="$(find /usr/src -maxdepth 1 -name 'linux-headers-*-generic' | sort -V | tail -1)"

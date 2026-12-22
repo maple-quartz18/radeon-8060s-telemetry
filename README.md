@@ -40,6 +40,8 @@ On a running PRO 495 in `auto` mode, @zzwong queried RSMU `0x06` and read all si
 
 ## PM table research
 
+[Capture a full Strix Halo PM table](pm_table/README.md) with the gfxco4 rt2 reader or the experimental Linux module. The collector accepts 4136 bytes on 395 and 4168 bytes on PRO 495. We are seeking the first verified 495 payload. The tool does not assume a segment split.
+
 [118 additional words, CPU core ordering and the 0xA34 model](rt2/README.md) · [Reproducible results](rt2/results.txt). The model predicts an uncalibrated firmware field.
 
 ## Live verification · 2026-12-20

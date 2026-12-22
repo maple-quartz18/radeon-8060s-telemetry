@@ -24,7 +24,7 @@ The Framework capsule contains matching primary and backup entries for both vers
 | Framework subtype 0 | 0x0A640E00 | 0x64010C / 3548 B | 0x64020C / 4136 B | 2960 + 1176 B |
 | Framework subtype 2 | 0x00648100 | 0x64010E / 3580 B | 0x64020E / 4168 B | 2992 + 1176 B |
 
-These are **PM telemetry** layouts. The second branch matches our Z13 runtime query. Neither branch has been verified on the 495. The first segment grows by eight words. This does not imply a uniform offset adjustment.
+These are **PM telemetry** layouts. The second branch matches our Z13 runtime query. On the 495, [RSMU metadata](https://github.com/maple-quartz18/radeon-8060s-telemetry/issues/1#issuecomment-7922129955) confirms the 0x64020E version and 4168-byte total. The proposed segment lengths remain unverified. The firmware analysis predicts eight extra words in the first segment. This does not imply a uniform offset adjustment.
 
 ### Candidate field correspondence
 
