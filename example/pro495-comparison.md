@@ -4,6 +4,14 @@
 
 On the Ryzen AI Max+ 395, both gfxco4 rt2 and the standalone halo_pm collector returned version `0x64020C` and 4136 bytes. Both included nonzero data past the 4096-byte boundary. The captures were taken around a driver swap. Use them to verify length and framing. Field equality requires captures with matched operating conditions. [Hardware validation](https://github.com/maple-quartz18/radeon-8060s-telemetry/issues/2#issuecomment-7940079887).
 
+| Byte range (end exclusive) | 32-bit words | Identical words | Nonzero words, rt2 / halo_pm |
+|---|---:|---:|---:|
+| 0–3664 | 916 | 445 | 675 / 603 |
+| 3664–4096 | 108 | 32 | 76 / 76 |
+| 4096–4136 | 10 | 0 | 10 / 8 |
+
+The counts compare raw four-byte words at the same offsets. They provide a reference for a future matched-condition comparison. The 3664-byte compatibility cutoff and 4096-byte read boundary describe the host interfaces. The firmware split remains a separate question.
+
 The PRO 495 metadata reports `0x64020E` and 4168 bytes. A raw payload and independent evidence of the proposed boundary at `0xBB0` remain open. [Issue #2](https://github.com/maple-quartz18/radeon-8060s-telemetry/issues/2).
 
 ## DPMCLOCKS
