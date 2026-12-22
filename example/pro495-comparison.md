@@ -24,6 +24,8 @@ The [61-point reference CSV](co0-idle-reference.csv) groups CO 0 samples from [1
 
 ## Voltage-related telemetry at 1800 MHz
 
+The Linux v7.4-rc7 SMU 14.0.0 backend routes the VDDGFX and VDDSOC sensor requests to metrics cases that return a literal zero. This explains the Z13's zero hwmon voltage reading on that path. For a 495 submission, record the kernel and sensor path so the voltage source can be checked against the implementation used on that host. [Linux SMU 14.0.0 source](https://github.com/torvalds/linux/blob/v7.4-rc7/drivers/gpu/drm/amd/pm/swsmu/smu14/smu_v14_0_0_ppt.c) · [Z13 live verification](../README.md#live-verification--2026-12-20).
+
 These CO 0 rows are from controlled runs with GFXOFF disabled. The clock was requested at 1800 MHz. These conditions document a zero-offset reference with an explicit frequency request and GFXOFF override. The source of PM Table field `0x54C` still needs validation.
 
 | Run | Requested duty | Samples | Reported GFX average (MHz) | Busy (%) | GPU °C | Mean raw `0x54C` |
