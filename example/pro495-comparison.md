@@ -1,0 +1,24 @@
+# Z13 reference for PRO 495 comparisons
+
+## PM table
+
+On the Ryzen AI Max+ 395, both gfxco4 rt2 and the standalone halo_pm collector returned version `0x64020C` and 4136 bytes. Both included nonzero data past the 4096-byte boundary. The captures were taken around a driver swap. Use them to verify length and framing. Field equality requires captures with matched operating conditions. [Hardware validation](https://github.com/maple-quartz18/radeon-8060s-telemetry/issues/2#issuecomment-7940079887).
+
+The PRO 495 metadata reports `0x64020E` and 4168 bytes. A raw payload and independent evidence of the proposed boundary at `0xBB0` remain open. [Issue #2](https://github.com/maple-quartz18/radeon-8060s-telemetry/issues/2).
+
+## DPMCLOCKS
+
+The archived 395 export is 464 bytes. The little-endian 32-bit fields at `0x1C8` and `0x1CC` yield 600 and 2900 MHz. File SHA-256 is `083c7fca6d030aacf767bf2520cfb539c285c09a618f0ad36a0e76671dc77ba4`. The later Z13 hardware report recorded BIOS GZ302EA.311, SMU 100.2.0 and OD_RANGE 600–2900 MHz. Pair each future capture with metadata from its own boot. [Raw export](../dpmclocks.bin) · [Z13 report](report.json) · [Issue #3](https://github.com/maple-quartz18/radeon-8060s-telemetry/issues/3).
+
+## Voltage-related telemetry at 1800 MHz
+
+These CO 0 rows are from controlled runs with GFXOFF disabled. The clock was requested at 1800 MHz. These conditions document a zero-offset reference with an explicit frequency request and GFXOFF override. The source of PM Table field `0x54C` still needs validation.
+
+| Run | Requested duty | Samples | Reported GFX average (MHz) | Busy (%) | GPU °C | Mean raw `0x54C` |
+|---|---:|---:|---:|---:|---:|---:|
+| Ascending | 0% | 27 | 1798.74 | 0.00 | 43.63 | 0.722641 |
+| Ascending | 100% | 27 | 1800.00 | 90.81 | 64.55 | 0.724549 |
+| Descending | 0% | 28 | 1800.00 | 0.25 | 52.01 | 0.723203 |
+| Descending | 100% | 27 | 1798.85 | 91.15 | 67.05 | 0.724252 |
+
+Means use CO 0 samples at elapsed time ≥2.5 seconds in each window. Load and temperature changed together. For the 495 comparison, record actual clock, workload, GPU temperature, GFXOFF state or residency and the voltage source. [Ascending data](../voltage/up.csv) · [Descending data](../voltage/down.csv) · [Issue #4](https://github.com/maple-quartz18/radeon-8060s-telemetry/issues/4).

@@ -41,7 +41,7 @@ On a running PRO 495 in `auto` mode, @zzwong queried RSMU `0x06` and read all si
 | [#3 · 3000 MHz MaxGfxClk](https://github.com/maple-quartz18/radeon-8060s-telemetry/issues/3) | Hardware reports establish the advertised range. Offline firmware analysis traces the export of `MaxGfxClk`. | Raw DPMCLOCKS to verify the exported value, plus paired hardware and firmware evidence to identify the input that sets it |
 | [#4 · Voltage–frequency curves](https://github.com/maple-quartz18/radeon-8060s-telemetry/issues/4) | The 8060S baseline includes an idle frequency sweep and controlled load and cooling measurements. Its voltage telemetry still needs source validation. | Stock 8065S samples with documented voltage source, actual GFX frequency, load, temperature and GFXOFF state or residency |
 
-[PM table capture](pm_table/README.md) · [Raw DPMCLOCKS capture](#optional-raw-dpmclocks-for-kernel-developers) · [8060S voltage experiments](voltage/README.md)
+[Z13 comparison baseline](example/pro495-comparison.md) · [PM table capture](pm_table/README.md) · [Raw DPMCLOCKS capture](#optional-raw-dpmclocks-for-kernel-developers) · [8060S voltage experiments](voltage/README.md)
 
 ## Looking for Radeon 8065S reports
 
