@@ -12,11 +12,25 @@ One ASUS ROG Flow Z13 GZ302EA with Ryzen AI Max+ 395. This archive contains a fi
 
 [Apple M6 comparison · An 8.328125 MiB boot framebuffer carveout, with raw device-tree evidence and a macOS capture script](apple-m6/README.md)
 
-## Radeon 8065S · Framework Desktop BIOS 3.00
+## Radeon 8065S · Ryzen AI Max+ PRO 495 hardware reports
 
 [Compare the PRO 495 firmware with Z13 BIOS 311](framework495/README.md) · [Reproducible offline results](framework495/results.json)
 
-Two stock PRO 495 systems [reported by @sdwilsh](https://github.com/maple-quartz18/radeon-8060s-telemetry/issues/1#issuecomment-7901067242) show SMC 100.129.0 and a 600–3000 MHz range. The official Framework package contains that version alongside 100.14.0. The proposed 4168-byte PM layout still needs hardware confirmation, and the source of the extra 100 MHz remains open.
+All three contributors reported SMC `0x00648100` (100.129.0) and a 600–3000 MHz `OD_RANGE`. Only @zzwong queried the PM table metadata directly.
+
+| Contributor | System / BIOS | Linux | SMC | SCLK range | SMU interface (driver / firmware) | PM table version / size |
+|---|---|---|---|---|---|---|
+| [@sdwilsh](https://github.com/maple-quartz18/radeon-8060s-telemetry/issues/1#issuecomment-7901067242) | Two Framework Desktops / 03.00 | 7.3.8 | 100.129.0 | 600–3000 MHz | [6 / 6 on one system](https://github.com/maple-quartz18/radeon-8060s-telemetry/issues/1#issuecomment-7915538537) | Not reported |
+| [@makoni](https://github.com/maple-quartz18/radeon-8060s-telemetry/issues/1#issuecomment-7904774149) | GMKtec EVO-X5 Pro / V1.01 | 7.0.0-48 | 100.129.0 | 600–3000 MHz | No mismatch logged, versions unknown | Not reported |
+| [@zzwong](https://github.com/maple-quartz18/radeon-8060s-telemetry/issues/1#issuecomment-7922129955) | Model and BIOS not reported | 7.3.10 | 100.129.0 | 600–3000 MHz | 6 / 6 | **`0x64020E` / 4168 bytes** |
+
+The Framework and GMKtec reports agree on GC 11.5.1, MP0/MP1 14.0.1 and PCI ID `1002:1586` revision `0xda`. The table compares advertised clock ranges. @makoni used the `high` performance level, which affected live clock readings. The Framework firmware package contains both 100.14.0 and 100.129.0. The source of the extra 100 MHz remains open.
+
+### PM table · confirmed metadata, proposed layout
+
+On a running PRO 495 in `auto` mode, @zzwong queried RSMU `0x06` and read all six response arguments. `ARG0 = 0x0064020E` confirms PM table version **`0x64020E`** and `ARG1 = 0x00001048` confirms a firmware-reported total of **4168 bytes**. `ARG2–5` were zero.
+
+**The proposed 2992 + 1176 byte split remains unverified.** The two lengths add up to the reported total, but the query returned no segment boundaries. @zzwong did not map or transfer the table. A raw capture with evidence of the segment boundaries would help verify the layout.
 
 ## Looking for Radeon 8065S reports
 
