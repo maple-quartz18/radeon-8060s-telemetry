@@ -32,6 +32,17 @@ On a running PRO 495 in `auto` mode, @zzwong queried RSMU `0x06` and read all si
 
 **The proposed 2992 + 1176 byte split remains unverified.** The two lengths add up to the reported total, but the query returned no segment boundaries. @zzwong did not map or transfer the table. A raw capture with evidence of the segment boundaries would help verify the layout.
 
+## Radeon 8065S research tracker
+
+| Issue | Verified so far | Radeon 8065S hardware data still needed |
+|---|---|---|
+| [#1 · Hardware reports](https://github.com/maple-quartz18/radeon-8060s-telemetry/issues/1) | Three contributors reported SMU 100.129.0 and a 600–3000 MHz advertised SCLK range | More stock reports with system model, BIOS, kernel, SMU version and performance level |
+| [#2 · PM table layout](https://github.com/maple-quartz18/radeon-8060s-telemetry/issues/2) | A live RSMU query confirmed version `0x64020E` and a firmware-reported total of 4168 bytes | A complete raw 4168-byte snapshot and independent evidence for the proposed 2992 + 1176 byte split |
+| [#3 · 3000 MHz MaxGfxClk](https://github.com/maple-quartz18/radeon-8060s-telemetry/issues/3) | Hardware reports establish the advertised range. Offline firmware analysis traces the export of `MaxGfxClk`. | Raw DPMCLOCKS to verify the exported value, plus paired hardware and firmware evidence to identify the input that sets it |
+| [#4 · Voltage–frequency curves](https://github.com/maple-quartz18/radeon-8060s-telemetry/issues/4) | The 8060S baseline includes an idle frequency sweep and controlled load and cooling measurements. Its voltage telemetry still needs source validation. | Stock 8065S samples with documented voltage source, actual GFX frequency, load, temperature and GFXOFF state or residency |
+
+[PM table capture](pm_table/README.md) · [Raw DPMCLOCKS capture](#optional-raw-dpmclocks-for-kernel-developers) · [8060S voltage experiments](voltage/README.md)
+
 ## Looking for Radeon 8065S reports
 
 [See a real Z13 submission and our 61-point curve](example/README.md) · [Share your PRO 495 firmware line in issue #1](https://github.com/maple-quartz18/radeon-8060s-telemetry/issues/1). A basic report needs no tuning or benchmarks.
