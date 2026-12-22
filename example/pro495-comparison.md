@@ -18,6 +18,10 @@ The PRO 495 metadata reports `0x64020E` and 4168 bytes. A raw payload and indepe
 
 The archived 395 export is 464 bytes. The little-endian 32-bit fields at `0x1C8` and `0x1CC` yield 600 and 2900 MHz. File SHA-256 is `083c7fca6d030aacf767bf2520cfb539c285c09a618f0ad36a0e76671dc77ba4`. The later Z13 hardware report recorded BIOS GZ302EA.311, SMU 100.2.0 and OD_RANGE 600–2900 MHz. Pair each future capture with metadata from its own boot. [Raw export](../dpmclocks.bin) · [Z13 report](report.json) · [Issue #3](https://github.com/maple-quartz18/radeon-8060s-telemetry/issues/3).
 
+## Zero-offset idle sweep
+
+The [61-point reference CSV](co0-idle-reference.csv) groups CO 0 samples from [1400–1900 MHz](low.csv) and [1900–2900 MHz](high.csv). Each point averages both sweep directions, with 16 observations per point. The high-range run supplies the shared 1900 MHz point. The CSV includes the firmware-reported clock, filtered GPU Metrics clock, temperature range, activity and raw gate fields alongside `0x54C`. GFXOFF was blocked and clocks were requested explicitly. The 2900 MHz endpoint used the driver high preset. The raw `0x54C` values have no calibrated voltage unit.
+
 ## Voltage-related telemetry at 1800 MHz
 
 These CO 0 rows are from controlled runs with GFXOFF disabled. The clock was requested at 1800 MHz. These conditions document a zero-offset reference with an explicit frequency request and GFXOFF override. The source of PM Table field `0x54C` still needs validation.
