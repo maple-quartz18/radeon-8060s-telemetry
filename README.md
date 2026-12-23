@@ -34,6 +34,8 @@ On a running PRO 495 in `auto` mode, @zzwong queried RSMU `0x06` and read all si
 
 ## Radeon 8065S research tracker
 
+[Strix Halo live telemetry tool](tool/amdgpu_top-strix-halo/README.md) links to the fixed source release and JSON capture commands.
+
 | Issue | Verified so far | Radeon 8065S hardware data still needed |
 |---|---|---|
 | [#1 · Hardware reports](https://github.com/maple-quartz18/radeon-8060s-telemetry/issues/1) | Three contributors reported SMU 100.129.0 and a 600–3000 MHz advertised SCLK range | More stock reports with system model, BIOS, kernel, SMU version and performance level |
