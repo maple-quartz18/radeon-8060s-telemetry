@@ -11,6 +11,8 @@ The standalone module is experimental. Z13 validation covered acquisition and fr
 
 ## Choose one backend
 
+The [gfxco4 rt2 driver entry](../tools/ryzen_smu-gfxco4-rt2/README.md) links to the fixed Z13 source release.
+
 **Existing gfxco4 rt2 on the 395:** use the existing `/dev/ryzen_smu_pm_snapshot` and binary `/sys/kernel/ryzen_smu_drv/pm_table_version`. Skip the build and module steps. The 3664-byte compatibility sysfs file cannot supply a full snapshot.
 
 **Other systems:** the optional GPL-2.0-only module uses Linux's exported AMD SMN accessors on node 0. It accepts only AMD family 1Ah model 70h on x86-64. Check with `lscpu` (decimal family 26, model 112). Use matching kernel headers, a C compiler and make. Kernels without exported AMD SMN accessors, or requiring an unprovided module signature, are unsupported. No DKMS, boot changes or driver replacement are required.
