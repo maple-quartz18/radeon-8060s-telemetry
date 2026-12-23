@@ -4,10 +4,10 @@ Collect one full PM telemetry snapshot on Linux x86-64. This is separate from DP
 
 | Processor | RSMU version | Raw bytes | Evidence |
 |---|---|---:|---|
-| Ryzen AI Max+ 395 / 8060S | `0x64020C` | 4136 | Original gfxco4 rt2 hardware capture, offline reader checked against a real snapshot |
+| Ryzen AI Max+ 395 / 8060S | `0x64020C` | 4136 | [Live Z13 capture with both gfxco4 rt2 and standalone halo_pm](https://github.com/maple-quartz18/radeon-8060s-telemetry/issues/2#issuecomment-7940079887), including data beyond byte 4096 |
 | Ryzen AI Max+ PRO 495 / 8065S | `0x64020E` | 4168 | [Firmware metadata from @zzwong](https://github.com/maple-quartz18/radeon-8060s-telemetry/issues/1#issuecomment-7922129955), synthetic reader test only |
 
-The standalone module is experimental on **both** processors. No PRO 495 payload has been verified. The 2992 + 1176 split is a hypothesis. Neither capture nor validation relies on segment boundaries. A successful read establishes the returned length, not the meaning or freshness of every byte.
+The standalone module is experimental. Z13 validation covered acquisition and framing. The first PRO 495 payload and independent evidence for the proposed 2992 + 1176 byte split are still needed. The collector checks the exact byte count and produces a SHA-256 digest for the returned payload. Segment boundaries and field meanings require separate evidence.
 
 ## Choose one backend
 
