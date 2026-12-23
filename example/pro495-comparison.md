@@ -36,3 +36,9 @@ These CO 0 rows are from controlled runs with GFXOFF disabled. The clock was req
 | Descending | 100% | 27 | 1798.85 | 91.15 | 67.05 | 0.724252 |
 
 Means use CO 0 samples at elapsed time ≥2.5 seconds in each window. Load and temperature changed together. For the 495 comparison, record actual clock, workload, GPU temperature, GFXOFF state or residency and the voltage source. [Ascending data](../voltage/up.csv) · [Descending data](../voltage/down.csv) · [Issue #4](https://github.com/maple-quartz18/radeon-8060s-telemetry/issues/4).
+
+## Cross-vendor hardware reports
+
+The GMKtec EVO-X2 provides a second 395 / 8060S reference. BIOS 1.05 reports SMU program 10, firmware `0x0A640200` (100.2.0), and an auto-mode `OD_RANGE` of 600–2900 MHz. Its VBIOS identifier `113-STRXLGEN-001` also appears on one Framework PRO 495 report. This comparison establishes overlap in the reported identifier. The firmware images and runtime inputs would still need comparison to explain the clock difference. The EVO-X2 raw DPMCLOCKS export is pending. [EVO-X2 report](https://github.com/maple-quartz18/radeon-8060s-telemetry/issues/1#issuecomment-7940904713) · [Framework report](https://github.com/maple-quartz18/radeon-8060s-telemetry/issues/1#issuecomment-7915538537).
+
+On the EVO-X5 Pro 495, both hwmon voltage channels returned zero at idle and under load. Five samples per state reported a 3000 MHz time-filtered **target** in high mode. GFX power was 0 W at idle and 45–47 W during LLM inference, with busy at 95–100% under load. The report provides power and activity context. Actual GFX clock, voltage and GFXOFF state remain missing for a V/F comparison. The contributor also confirmed that this daily-use system is unavailable for an instrumented DPMCLOCKS export. [EVO-X5 Pro report](https://github.com/maple-quartz18/radeon-8060s-telemetry/issues/4#issuecomment-7945474129).
